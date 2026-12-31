@@ -1,7 +1,9 @@
 import os
 import tempfile
 import unittest
+from unittest.mock import patch
 from app import create_app
+from app.company import COMPANY
 
 class EspressoSiteTests(unittest.TestCase):
     def setUp(self):
@@ -22,6 +24,20 @@ class EspressoSiteTests(unittest.TestCase):
         self.assertEqual(self.client.get('/investors').status_code, 200)
         self.assertEqual(self.client.get('/privacy').status_code, 200)
         self.assertEqual(self.client.get('/terms').status_code, 200)
+
+    def test_company_details(self):
+        for path in ['/', '/investors', '/privacy', '/terms']:
+            page = self.client.get(path).get_data(as_text=True)
+            for key in ['name', 'address', 'cin', 'contact_person', 'email']:
+                self.assertIn(COMPANY[key], page, f'{key} missing on {path}')
+            self.assertIn(f'href="mailto:{COMPANY["email"]}"', page)
+            for gone in ['98841', 'wa.me', 'GST', 'Chennai, India', '<dt>Phone</dt>']:
+                self.assertNotIn(gone, page, f'{gone} on {path}')
+
+    def test_phone_appears_when_set(self):
+        with patch.dict(COMPANY, {'phone': '+91 90000 00000'}):
+            page = self.client.get('/').get_data(as_text=True)
+        self.assertIn('href="tel:+919000000000"', page)
 
     def test_enquiry_validation_and_storage(self):
         bad = self.client.post('/api/enquiries', json={'name':'A','email':'bad','service':'Film','message':'short'})

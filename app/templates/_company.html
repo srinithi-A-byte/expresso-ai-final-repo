@@ -1,0 +1,8 @@
+<dl class="company">
+<div><dt>Company</dt><dd>{{ company.name }}</dd></div>
+<div><dt>Registered office</dt><dd>{{ company.address }}</dd></div>
+<div><dt>CIN</dt><dd>{{ company.cin }}</dd></div>
+<div><dt>Contact person (queries and grievances)</dt><dd>{{ company.contact_person }}</dd></div>
+<div><dt>Email</dt><dd><a href="mailto:{{ company.email }}">{{ company.email }}</a></dd></div>
+{% if company.phone %}<div><dt>Phone</dt><dd><a href="tel:{{ company.phone|replace(' ', '') }}">{{ company.phone }}</a></dd></div>{% endif %}
+</dl>

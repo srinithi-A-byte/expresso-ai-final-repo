@@ -4,6 +4,7 @@ from functools import wraps
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for, Response, abort
 from werkzeug.security import check_password_hash, generate_password_hash
 from dotenv import load_dotenv
+from .company import COMPANY
 
 load_dotenv()
 
@@ -39,6 +40,9 @@ def create_app():
             if not session.get('admin'): return redirect(url_for('admin_login'))
             return fn(*args, **kwargs)
         return wrapper
+
+    @app.context_processor
+    def company_details(): return {'company': COMPANY}
 
     @app.after_request
     def headers(resp):
