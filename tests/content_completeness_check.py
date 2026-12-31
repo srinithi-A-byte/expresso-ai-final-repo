@@ -1,7 +1,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML = (ROOT / "app/templates/index.html").read_text(encoding="utf-8")
+HTML = "".join((ROOT / "app/templates" / f).read_text(encoding="utf-8") for f in ("index.html", "investors.html"))
 REGISTER = (ROOT / "docs/ESPRESSO_AI_Source_Content_Register.md").read_text(encoding="utf-8")
 PDF = ROOT / "docs/ESPRESSO_AI_Original_Pitch_Deck.pdf"
 REQUIRED_HTML = [

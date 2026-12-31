@@ -51,6 +51,9 @@ def create_app():
     @app.get('/')
     def home(): return render_template('index.html')
 
+    @app.get('/investors')
+    def investors(): return render_template('investors.html')
+
     @app.get('/privacy')
     def privacy(): return render_template('legal.html', page='privacy')
 
@@ -64,7 +67,7 @@ def create_app():
     @app.get('/sitemap.xml')
     def sitemap():
         base = os.getenv('SITE_URL', request.url_root.rstrip('/')).rstrip('/')
-        xml = ''.join(f'<url><loc>{base}{p}</loc></url>' for p in ['/', '/privacy', '/terms'])
+        xml = ''.join(f'<url><loc>{base}{p}</loc></url>' for p in ['/', '/investors', '/privacy', '/terms'])
         return Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+xml+'</urlset>', mimetype='application/xml')
 
     @app.post('/api/enquiries')

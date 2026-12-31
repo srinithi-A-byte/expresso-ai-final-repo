@@ -19,6 +19,7 @@ class EspressoSiteTests(unittest.TestCase):
 
     def test_home_and_legal_pages(self):
         self.assertEqual(self.client.get('/').status_code, 200)
+        self.assertEqual(self.client.get('/investors').status_code, 200)
         self.assertEqual(self.client.get('/privacy').status_code, 200)
         self.assertEqual(self.client.get('/terms').status_code, 200)
 
